@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">product-catalog</a> &gt; <a href="index.source.html" class="el_package">com.example.catalog.controller</a> &gt; <span class="el_source">ProductController.java</span></div><h1>ProductController.java</h1><pre class="source lang-java linenums">package com.example.catalog.controller;
+
+import com.example.catalog.domain.Product;
+import com.example.catalog.service.ProductService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/products&quot;)
+public class ProductController {
+
+    private final ProductService service;
+
+<span class="fc" id="L19">    public ProductController(ProductService service) {</span>
+<span class="fc" id="L20">        this.service = service;</span>
+<span class="fc" id="L21">    }</span>
+
+    @GetMapping
+    public List&lt;Product&gt; list() {
+<span class="fc" id="L25">        return service.findAll();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public Product get(@PathVariable(&quot;id&quot;) UUID id) {
+<span class="fc" id="L30">        return service.findById(id);</span>
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Product&gt; create(@Valid @RequestBody Product p) {
+<span class="fc" id="L35">        Product created = service.create(p);</span>
+<span class="fc" id="L36">        return ResponseEntity</span>
+<span class="fc" id="L37">                .created(URI.create(&quot;/products/&quot; + created.getId()))</span>
+<span class="fc" id="L38">                .body(created);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public Product update(@PathVariable(&quot;id&quot;) UUID id, @Valid @RequestBody Product p) {
+<span class="nc" id="L43">        return service.update(id, p);</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; delete(@PathVariable(&quot;id&quot;) UUID id) {
+<span class="nc" id="L48">        service.delete(id);</span>
+<span class="nc" id="L49">        return ResponseEntity.noContent().build();</span>
+    }
+
+    @GetMapping(&quot;/health&quot;)
+    public Object health() {
+<span class="fc" id="L54">        return java.util.Map.of(&quot;status&quot;, &quot;UP&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

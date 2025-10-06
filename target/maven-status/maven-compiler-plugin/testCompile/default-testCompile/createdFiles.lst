@@ -1,0 +1,4 @@
+com\example\catalog\integration\ProductIntegrationTest.class
+com\example\catalog\selenium\UiSeleniumTest.class
+com\example\catalog\controller\ProductControllerTest.class
+com\example\catalog\service\ProductServiceTest.class

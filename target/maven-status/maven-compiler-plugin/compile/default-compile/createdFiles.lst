@@ -1,0 +1,7 @@
+com\example\catalog\domain\Product.class
+com\example\catalog\exception\GlobalExceptionHandler.class
+com\example\catalog\exception\ResourceNotFoundException.class
+com\example\catalog\service\ProductService.class
+com\example\catalog\repository\ProductRepository.class
+com\example\catalog\Application.class
+com\example\catalog\controller\ProductController.class
